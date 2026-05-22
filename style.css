@@ -1,0 +1,571 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+}
+
+/* ===== PAGES ===== */
+.page {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+.page.active {
+  display: flex;
+}
+.page-white {
+  background: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #2d5fa6;
+  color: white;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.navbar.green {
+  background: #3aaa5c;
+}
+
+.navbar-title {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.navbar-back {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 0 4px;
+}
+
+/* ===== CONTENT ===== */
+.content {
+  flex: 1;
+  padding: 32px 28px;
+}
+
+.content-center {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== LANDING PAGE ===== */
+#page-landing .top-nav {
+  background: white;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #e8edf3;
+}
+
+#page-landing .top-nav .brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1e3a6e;
+}
+
+#page-landing .top-nav .btn-login {
+  background: #1e3a6e;
+  color: white;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#page-landing .top-nav .btn-login:hover {
+  background: #2d5fa6;
+}
+
+#page-landing .hero {
+  background: #e8eef8;
+  flex: 1;
+  padding: 60px 48px;
+}
+
+#page-landing .badge {
+  display: inline-block;
+  background: #d5e3f7;
+  color: #2d5fa6;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+#page-landing h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #1e3a6e;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+#page-landing h1 span {
+  color: #2d7ef0;
+}
+
+#page-landing p {
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+#page-landing .btn-mulai {
+  margin-top: 28px;
+  background: #2d7ef0;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-block;
+}
+
+#page-landing .btn-mulai:hover {
+  background: #1e5fc4;
+}
+
+/* ===== LOGIN PAGE ===== */
+.page-login-wrap {
+  background: #2d5fa6;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-title {
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.login-card {
+  background: white;
+  border-radius: 16px;
+  padding: 36px 40px;
+  width: 380px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.login-card label {
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 10px 14px;
+  background: #f0f2f5;
+  border: 1.5px solid #e2e6ea;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.login-card input:focus {
+  border-color: #2d7ef0;
+}
+
+.role-group {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.role-group label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
+.role-group input[type="radio"] {
+  accent-color: #2d7ef0;
+  width: 16px;
+  height: 16px;
+}
+
+.btn-login-submit {
+  width: 100%;
+  background: #4a9ef0;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-login-submit:hover {
+  background: #2d7ef0;
+}
+
+.login-error {
+  color: #e74c3c;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 12px;
+  display: none;
+}
+
+/* ===== DASHBOARD ===== */
+.welcome-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 28px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 720px;
+}
+
+.menu-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 520px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card .icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.menu-card .label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu-card .label.blue {
+  color: #2d7ef0;
+}
+.menu-card .label.teal {
+  color: #17a589;
+}
+.menu-card .label.orange {
+  color: #e67e22;
+}
+.menu-card .label.green {
+  color: #27ae60;
+}
+
+.footer-text {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 16px;
+  margin-top: auto;
+}
+
+/* ===== FORM ===== */
+.page-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d7ef0;
+  border-bottom: 2.5px solid #2d7ef0;
+  padding-bottom: 6px;
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group select,
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  width: 100%;
+  padding: 10px 14px;
+  background: white;
+  border: 1.5px solid #d0d6de;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  border-color: #2d7ef0;
+}
+
+.btn-lanjut {
+  display: block;
+  width: 220px;
+  margin: 28px auto 0;
+  background: #2d5fa6;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead tr {
+  background: #2d7ef0;
+  color: white;
+}
+
+thead th {
+  padding: 12px 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e8edf3;
+}
+
+tbody td {
+  padding: 11px 14px;
+  text-align: center;
+  color: #333;
+}
+
+/* ===== BUTTONS ===== */
+.btn-edit {
+  background: #2d7ef0;
+  color: white;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-hapus {
+  background: white;
+  color: #333;
+  border: 1.5px solid #ccc;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-simpan-nilai {
+  display: block;
+  width: 200px;
+  margin: 24px auto;
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title-underline {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2d7ef0;
+  border-bottom: 2.5px solid #2d7ef0;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.rekap-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #27ae60;
+  border-bottom: 2.5px solid #27ae60;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+/* ===== EDIT CARD ===== */
+.edit-card {
+  background: white;
+  border-radius: 10px;
+  padding: 30px 36px;
+  max-width: 480px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.btn-simpan {
+  flex: 1;
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-batal {
+  flex: 1;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== REKAP NILAI SISWA ===== */
+#page-rekap-nilai-siswa thead tr {
+  background: #3aaa5c;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2d7ef0;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 32px 36px;
+  max-width: 340px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}

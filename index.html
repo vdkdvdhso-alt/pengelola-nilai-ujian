@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pengelola Nilai Ujian</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========== PAGE 1: LANDING PAGE ========== -->
+    <div id="page-landing" class="page active">
+      <div class="top-nav">
+        <div class="brand">PENGELOLA NILAI UJIAN</div>
+        <button class="btn-login" onclick="showPage('page-login')">
+          Login
+        </button>
+      </div>
+      <div class="hero">
+        <div class="badge">Sistem Akademik Digital</div>
+        <h1>Kelola Nilai Ujian Lebih <br /><span>Mudah & Cepat</span></h1>
+        <p>
+          Platform interaktif untuk memudahkan guru menginput dan merekap nilai
+          secara real-time, serta membantu siswa melihat hasil belajar secara
+          transparan.
+        </p>
+        <button class="btn-mulai" onclick="showPage('page-login')">
+          Mulai Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 2: LOGIN PAGE ========== -->
+    <div id="page-login" class="page page-login-wrap">
+      <div class="login-title">PENGELOLA NILAI UJIAN</div>
+      <div class="login-card">
+        <label for="login-username">Username</label>
+        <input
+          type="text"
+          id="login-username"
+          placeholder="Masukkan username"
+        />
+
+        <label for="login-password">Password</label>
+        <input
+          type="password"
+          id="login-password"
+          placeholder="Masukkan password"
+        />
+
+        <div class="role-group">
+          <label>
+            <input type="radio" name="role" value="guru" checked /> Guru
+          </label>
+          <label>
+            <input type="radio" name="role" value="siswa" /> Siswa
+          </label>
+        </div>
+
+        <button class="btn-login-submit" onclick="doLogin()">Login</button>
+        <div id="login-error" class="login-error">
+          Username atau password salah!
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 3: DASHBOARD GURU ========== -->
+    <div id="page-dashboard-guru" class="page">
+      <div class="navbar">
+        <span class="navbar-title">DASHBOARD GURU</span>
+        <button class="navbar-back" onclick="doLogout()">Keluar →</button>
+      </div>
+      <div class="content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px);">
+        <!-- Title above the menu -->
+        <h2 style="font-size: 18px; font-weight: 700; color: #333; letter-spacing: 1px; margin: 20px 0 36px; text-transform: uppercase; text-align: center;">PENGELOLA NILAI UJIAN</h2>
+        
+        <div class="menu-grid" style="margin-bottom: 40px; justify-content: center; width: 100%; max-width: 800px;">
+          <!-- Card 1: Kelola Nilai -->
+          <div class="menu-card" onclick="showPage('page-pilih-kelas')" style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="margin-bottom: 0;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2d7ef0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="4" width="12" height="16" rx="2" stroke-width="1.8" />
+                <path d="M9 4V2h4v2" stroke-width="1.8" />
+                <path d="M7 9l1.5 1.5 2.5-2.5" stroke-width="1.8" />
+                <line x1="12.5" y1="10" x2="15" y2="10" stroke-width="1.8" />
+                <path d="M7 13l1.5 1.5 2.5-2.5" stroke-width="1.8" />
+                <line x1="12.5" y1="14" x2="15" y2="14" stroke-width="1.8" />
+                <path d="M7 17l1.5 1.5 2.5-2.5" stroke-width="1.8" />
+                <line x1="12.5" y1="18" x2="15" y2="18" stroke-width="1.8" />
+                <path d="M15 15.5l5.5-5.5a1.41 1.41 0 0 0 0-2l-1-1a1.41 1.41 0 0 0-2 0L12 12.5V15h2.5z" fill="white" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div class="label blue" style="font-size: 15px; font-weight: 600; margin-top: 16px;">Kelola Nilai</div>
+          </div>
+          
+          <!-- Card 2: Lihat Rekap -->
+          <div class="menu-card" onclick="showPage('page-rekap-nilai')" style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="margin-bottom: 0;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7" />
+                <path d="M20 12V8l-6-6H6" />
+                <polyline points="14 2 14 8 20 8" />
+                <rect x="7" y="11" width="3" height="2" rx="0.5" />
+                <line x1="12" y1="12" x2="16" y2="12" />
+                <line x1="7" y1="15" x2="13" y2="15" />
+                <line x1="7" y1="18" x2="11" y2="18" />
+                <circle cx="16.5" cy="16.5" r="3.5" fill="white" />
+                <line x1="19" y1="19" x2="22" y2="22" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="label green" style="font-size: 15px; font-weight: 600; margin-top: 16px;">Lihat Rekap</div>
+          </div>
+          
+          <!-- Card 3: Profil -->
+          <div class="menu-card" onclick="showToast('Fitur profil belum tersedia.')" style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="margin-bottom: 0;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" fill="white" />
+              </svg>
+            </div>
+            <div class="label orange" style="font-size: 15px; font-weight: 600; margin-top: 16px;">Profil</div>
+          </div>
+        </div>
+        
+        <div class="welcome-text" style="font-size: 18px; color: #333; font-weight: 500; text-align: center; margin-bottom: 48px;">Selamat datang, Guru!</div>
+        
+        <div class="footer-text" style="text-align: center; color: #888; font-size: 13px; margin-top: 0;">© SMK Merdeka Bandung 2024</div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 4: PILIH PARAMETER (KELAS) ========== -->
+    <div id="page-pilih-kelas" class="page page-white">
+      <div class="navbar">
+        <button class="navbar-back" onclick="showPage('page-dashboard-guru')">
+          ←
+        </button>
+        <span class="navbar-title">PILIH PARAMETER</span>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="content-center">
+          <div class="page-section-title">Pilih Kelas & Ujian</div>
+          <div class="form-group">
+            <label for="sel-jurusan">Jurusan</label>
+            <select id="sel-jurusan">
+              <option value="" disabled selected>-- Pilih Jurusan --</option>
+              <option value="RPL">Rekayasa Perangkat Lunak</option>
+              <option value="TKJ">Teknik Komputer & Jaringan</option>
+              <option value="MM">Multimedia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sel-kelas">Kelas</label>
+            <select id="sel-kelas">
+              <option value="" disabled selected>-- Pilih Kelas --</option>
+              <option value="X">X - Sepuluh</option>
+              <option value="XI">XI - Sebelas</option>
+              <option value="XII">XII - Dua Belas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sel-ujian">Jenis Ujian</label>
+            <select id="sel-ujian">
+              <option value="" disabled selected>-- Pilih Ujian --</option>
+              <option value="Harian">Ulangan Harian</option>
+              <option value="UTS">UTS (Ujian Tengah Semester)</option>
+              <option value="UAS">UAS (Ujian Akhir Semester)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sel-semester">Semester</label>
+            <select id="sel-semester">
+              <option value="" disabled selected>-- Pilih Semester --</option>
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+          <button class="btn-lanjut" onclick="goToInputNilai()">Lanjut</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 5: INPUT NILAI ========== -->
+    <div id="page-input-nilai" class="page">
+      <div class="navbar">
+        <button class="navbar-back" onclick="showPage('page-pilih-kelas')">
+          ←
+        </button>
+        <span class="navbar-title">INPUT NILAI SISWA</span>
+        <span></span>
+      </div>
+      <div class="content">
+        <div style="margin-bottom: 24px;">
+          <div class="page-section-title" style="margin-bottom: 0">
+            Daftar Nilai Siswa
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Nilai</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-nilai">
+            <!-- Diisi secara dinamis oleh script.js -->
+          </tbody>
+        </table>
+        <div style="display: flex; justify-content: center; margin-top: 32px;">
+          <button
+            class="btn-simpan-nilai"
+            style="
+              margin: 0;
+              display: inline-block;
+              width: auto;
+              padding: 12px 32px;
+              font-size: 15px;
+              font-weight: 700;
+              border-radius: 6px;
+            "
+            onclick="openTambahNilai()"
+          >
+            + Tambah Nilai
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 6: EDIT NILAI ========== -->
+    <div id="page-edit-nilai" class="page">
+      <div class="navbar">
+        <button class="navbar-back" onclick="showPage('page-input-nilai')">
+          ←
+        </button>
+        <span class="navbar-title">EDIT NILAI</span>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="content-center">
+          <div class="page-section-title">Edit Nilai Siswa</div>
+          <div class="edit-card">
+            <div class="form-group">
+              <label for="edit-nama">Nama Siswa</label>
+              <input
+                type="text"
+                id="edit-nama"
+                readonly
+                style="background: #f0f2f5"
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-nilai">Nilai Ujian</label>
+              <input type="number" id="edit-nilai" min="0" max="100" />
+            </div>
+
+            <div class="edit-actions">
+              <button class="btn-simpan" onclick="saveEdit()">Simpan</button>
+              <button class="btn-batal" onclick="showPage('page-input-nilai')">
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 7: REKAP NILAI GURU ========== -->
+    <div id="page-rekap-nilai" class="page">
+      <div class="navbar">
+        <button class="navbar-back" onclick="showPage('page-dashboard-guru')">
+          ←
+        </button>
+        <span class="navbar-title">PENGELOLA NILAI UJIAN</span>
+        <span></span>
+      </div>
+
+      <div class="content">
+        <div class="section-title-underline">Rekap Nilai Semua Kelas</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <th>Harian</th>
+              <th>UTS</th>
+              <th>UAS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Matematika</td>
+              <td>85</td>
+              <td>80</td>
+              <td>88</td>
+            </tr>
+            <tr>
+              <td>Bahasa Indonesia</td>
+              <td>90</td>
+              <td>85</td>
+              <td>87</td>
+            </tr>
+            <tr>
+              <td>Bahasa Inggris</td>
+              <td>78</td>
+              <td>82</td>
+              <td>80</td>
+            </tr>
+            <tr>
+              <td>Kejuruan</td>
+              <td>92</td>
+              <td>88</td>
+              <td>90</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 8: DASHBOARD SISWA ========== -->
+    <div id="page-dashboard-siswa" class="page">
+      <div class="navbar green">
+        <span class="navbar-title">DASHBOARD SISWA</span>
+        <button class="navbar-back" onclick="doLogout()">Keluar →</button>
+      </div>
+      <div class="content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px);">
+        <!-- Title above the menu -->
+        <h2 style="font-size: 18px; font-weight: 700; color: #333; letter-spacing: 1px; margin: 20px 0 36px; text-transform: uppercase; text-align: center;">PENGELOLA NILAI UJIAN</h2>
+        
+        <div class="menu-grid-2" style="margin-bottom: 40px; justify-content: center; width: 100%; max-width: 600px;">
+          <!-- Card 1: Rekap Nilai Saya -->
+          <div class="menu-card" onclick="showPage('page-rekap-nilai-siswa')" style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="margin-bottom: 0;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7" />
+                <path d="M20 12V8l-6-6H6" />
+                <polyline points="14 2 14 8 20 8" />
+                <rect x="7" y="11" width="3" height="2" rx="0.5" />
+                <line x1="12" y1="12" x2="16" y2="12" />
+                <line x1="7" y1="15" x2="13" y2="15" />
+                <line x1="7" y1="18" x2="11" y2="18" />
+                <circle cx="16.5" cy="16.5" r="3.5" fill="white" />
+                <line x1="19" y1="19" x2="22" y2="22" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="label green" style="font-size: 15px; font-weight: 600; margin-top: 16px;">Rekap Nilai Saya</div>
+          </div>
+          
+          <!-- Card 2: Profil Saya -->
+          <div class="menu-card" onclick="showToast('Fitur profil belum tersedia.')" style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="icon" style="margin-bottom: 0;">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" fill="white" />
+              </svg>
+            </div>
+            <div class="label orange" style="font-size: 15px; font-weight: 600; margin-top: 16px;">Profil Saya</div>
+          </div>
+        </div>
+        
+        <div class="welcome-text" style="font-size: 18px; color: #333; font-weight: 500; text-align: center; margin-bottom: 48px;">Selamat datang, Siswa!</div>
+        
+        <div class="footer-text" style="text-align: center; color: #888; font-size: 13px; margin-top: 0;">© SMK Merdeka Bandung 2024</div>
+      </div>
+    </div>
+
+    <!-- ========== PAGE 9: REKAP NILAI SISWA ========== -->
+    <div id="page-rekap-nilai-siswa" class="page">
+      <div class="navbar green">
+        <button class="navbar-back" onclick="showPage('page-dashboard-siswa')">
+          ←
+        </button>
+        <span class="navbar-title">PENGELOLA NILAI UJIAN</span>
+        <span></span>
+      </div>
+
+      <div class="content">
+        <div class="rekap-section-title">Rekap Nilai Saya</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <th>Harian</th>
+              <th>UTS</th>
+              <th>UAS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Matematika</td>
+              <td>85</td>
+              <td>80</td>
+              <td>88</td>
+            </tr>
+            <tr>
+              <td>Bahasa Indonesia</td>
+              <td>90</td>
+              <td>85</td>
+              <td>87</td>
+            </tr>
+            <tr>
+              <td>Bahasa Inggris</td>
+              <td>78</td>
+              <td>82</td>
+              <td>80</td>
+            </tr>
+            <tr>
+              <td>Kejuruan</td>
+              <td>92</td>
+              <td>88</td>
+              <td>90</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========== MODAL & TOAST GLOBLAL ========== -->
+    <div id="modal-hapus" class="modal-overlay">
+      <div class="modal-box">
+        <div
+          class="icon"
+          style="font-size: 40px; margin-bottom: 12px; color: #e74c3c"
+        >
+          ⚠️
+        </div>
+        <h3 style="color: #333; margin-bottom: 8px">Hapus Data Nilai</h3>
+        <p style="margin: 16px 0 24px; color: #666; font-size: 14px">
+          Apakah Anda yakin ingin menghapus data nilai siswa ini? Tindakan ini
+          tidak dapat dibatalkan.
+        </p>
+        <div class="modal-actions">
+          <button
+            class="btn-simpan"
+            style="background: #e74c3c; width: 100px; flex: none"
+            onclick="confirmHapus()"
+          >
+            Hapus
+          </button>
+          <button
+            class="btn-batal"
+            style="background: #95a5a6; width: 100px; flex: none"
+            onclick="closeModal()"
+          >
+            Batal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
