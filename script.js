@@ -28,7 +28,12 @@ function showPage(id) {
     .querySelectorAll(".page")
     .forEach((p) => p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  if (id === "page-input-nilai") renderTable();
+  
+  if (id === "page-input-nilai") {
+    renderTable();
+  } else if (id === "page-rekap-nilai") {
+    renderRekapGuru(); // Memanggil fungsi render tabel rekap otomatis
+  }
 }
 
 // ===== LOGIN =====
@@ -78,7 +83,7 @@ function goToInputNilai() {
   showPage("page-input-nilai");
 }
 
-// ===== RENDER TABLE =====
+// ===== RENDER TABLE (INPUT NILAI) =====
 function renderTable() {
   const tbody = document.getElementById("tbody-nilai");
   tbody.innerHTML = "";
@@ -92,6 +97,23 @@ function renderTable() {
         <button class="btn-edit"  onclick="openEdit(${i})">Edit</button>
         <button class="btn-hapus" onclick="openHapus(${i})">Hapus</button>
       </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ===== RENDER REKAP GURU (TANPA AKSI) =====
+function renderRekapGuru() {
+  const tbody = document.getElementById("tbody-rekap-guru");
+  if (!tbody) return;
+  
+  tbody.innerHTML = "";
+  nilaiData.forEach((siswa, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${siswa.nama}</td>
+      <td>${siswa.nilai}</td>
+    `;
     tbody.appendChild(tr);
   });
 }
@@ -140,7 +162,6 @@ function simpanSemuaNilai() {
   
   const modal = document.getElementById("modal-success-anim");
   
-  // Reset animation for multiple clicks
   const icon = modal.querySelector(".success-anim-icon");
   modal.querySelector(".modal-box").replaceChild(icon.cloneNode(true), icon);
   

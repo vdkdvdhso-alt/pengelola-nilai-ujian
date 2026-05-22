@@ -70,7 +70,6 @@
         <button class="navbar-back" onclick="doLogout()">Keluar →</button>
       </div>
       <div class="content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px);">
-        <!-- Title above the menu -->
         <h2 style="font-size: 18px; font-weight: 700; color: #333; letter-spacing: 1px; margin: 20px 0 36px; text-transform: uppercase; text-align: center;">PENGELOLA NILAI UJIAN</h2>
         
         <div class="menu-grid" style="margin-bottom: 40px; justify-content: center; width: 100%; max-width: 800px;">
@@ -266,7 +265,7 @@
       </div>
     </div>
 
-    <!-- ========== PAGE 7: REKAP NILAI GURU ========== -->
+    <!-- ========== PAGE 7: REKAP NILAI GURU (TELAH DIPERBARUI) ========== -->
     <div id="page-rekap-nilai" class="page">
       <div class="navbar">
         <button class="navbar-back" onclick="showPage('page-dashboard-guru')">
@@ -282,38 +281,13 @@
         <table>
           <thead>
             <tr>
-              <th>Mata Pelajaran</th>
-              <th>Harian</th>
-              <th>UTS</th>
-              <th>UAS</th>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Nilai</th>
             </tr>
           </thead>
-
-          <tbody>
-            <tr>
-              <td>Matematika</td>
-              <td>85</td>
-              <td>80</td>
-              <td>88</td>
-            </tr>
-            <tr>
-              <td>Bahasa Indonesia</td>
-              <td>90</td>
-              <td>85</td>
-              <td>87</td>
-            </tr>
-            <tr>
-              <td>Bahasa Inggris</td>
-              <td>78</td>
-              <td>82</td>
-              <td>80</td>
-            </tr>
-            <tr>
-              <td>Kejuruan</td>
-              <td>92</td>
-              <td>88</td>
-              <td>90</td>
-            </tr>
+          <tbody id="tbody-rekap-guru">
+            <!-- Diisi secara dinamis oleh script.js -->
           </tbody>
         </table>
       </div>
@@ -326,7 +300,6 @@
         <button class="navbar-back" onclick="doLogout()">Keluar →</button>
       </div>
       <div class="content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px);">
-        <!-- Title above the menu -->
         <h2 style="font-size: 18px; font-weight: 700; color: #333; letter-spacing: 1px; margin: 20px 0 36px; text-transform: uppercase; text-align: center;">PENGELOLA NILAI UJIAN</h2>
         
         <div class="menu-grid-2" style="margin-bottom: 40px; justify-content: center; width: 100%; max-width: 600px;">
@@ -419,35 +392,18 @@
       </div>
     </div>
 
-    <!-- ========== MODAL & TOAST GLOBLAL ========== -->
+    <!-- ========== MODAL & TOAST GLOBAL ========== -->
     <div id="modal-hapus" class="modal-overlay">
       <div class="modal-box">
-        <div
-          class="icon"
-          style="font-size: 40px; margin-bottom: 12px; color: #e74c3c"
-        >
-          ⚠️
-        </div>
+        <div class="icon" style="font-size: 40px; margin-bottom: 12px; color: #e74c3c">⚠️</div>
         <h3 style="color: #333; margin-bottom: 8px">Hapus Data Nilai</h3>
         <p style="margin: 16px 0 24px; color: #666; font-size: 14px">
           Apakah Anda yakin ingin menghapus data nilai siswa ini? Tindakan ini
           tidak dapat dibatalkan.
         </p>
         <div class="modal-actions">
-          <button
-            class="btn-simpan"
-            style="background: #e74c3c; width: 100px; flex: none"
-            onclick="confirmHapus()"
-          >
-            Hapus
-          </button>
-          <button
-            class="btn-batal"
-            style="background: #95a5a6; width: 100px; flex: none"
-            onclick="closeModal()"
-          >
-            Batal
-          </button>
+          <button class="btn-simpan" style="background: #e74c3c; width: 100px; flex: none" onclick="confirmHapus()">Hapus</button>
+          <button class="btn-batal" style="background: #95a5a6; width: 100px; flex: none" onclick="closeModal()">Batal</button>
         </div>
       </div>
     </div>
